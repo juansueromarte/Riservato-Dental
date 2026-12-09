@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --k: #0A0A08;
+  --w: #F9F8F5;
+  --g: #B89A5E;
+  --gl: #CEB07A;
+  --gd: #8A7040;
+  --s50: #F6F5F1;
+  --s100: #EDEBE5;
+  --s200: #D9D6CE;
+  --s400: #9C9890;
+  --s600: #5C5850;
+  --s800: #26231E;
+  --r: 18px;
+  --rm: 12px;
+  --rs: 9px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--k);
+  color: var(--k);
+}
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(184,154,94,.15); border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes goldLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes toastAnim {
+  0%   { opacity: 0; transform: translateY(12px); }
+  12%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+.anim-fade-up   { animation: fadeUp  0.32s var(--ease)   both; }
+.anim-scale-in  { animation: scaleIn 0.30s var(--spring) both; }
+.anim-delay-1   { animation-delay: 0.06s; }
+.anim-delay-2   { animation-delay: 0.12s; }
+.anim-delay-3   { animation-delay: 0.18s; }
+.anim-delay-4   { animation-delay: 0.24s; }
+
+input, select, textarea, button {
+  font-family: 'DM Sans', sans-serif;
+}
